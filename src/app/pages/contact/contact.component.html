@@ -1,0 +1,113 @@
+<!-- ─── HERO ───────────────────────────────────────────────── -->
+<section class="contact-hero px-page" id="contact-hero">
+  <div class="grid-12">
+    <div class="contact-hero__content">
+      <h1 class="text-display-xl contact-hero__headline">
+        Let's Build <br>
+        <span class="text-primary" style="font-style:italic">Structure.</span>
+      </h1>
+      <div class="grid-line-h"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FORM SECTION ──────────────────────────────────────── -->
+<section class="contact-form-section px-page" id="contact-content">
+  <div class="grid-12">
+    <!-- Left: Info -->
+    <div class="contact-info">
+      <div class="contact-info__block">
+        <span class="text-label-caps text-primary contact-info__label">CONTACT DETAILS</span>
+        <p class="text-body-lg">hello@studio-arch.com</p>
+        <p class="text-body-lg">+1 (555) 0123 4567</p>
+      </div>
+      <div class="contact-info__block">
+        <span class="text-label-caps text-primary contact-info__label">STUDIO ADDRESS</span>
+        <p class="text-body-lg">
+          244 Brutalist Ave,<br>
+          Concrete District,<br>
+          NY 10012
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="contact-form-wrapper">
+      @if (status === 'success') {
+        <div class="alert-success" style="margin-bottom:24px">
+          Message sent successfully. We will be in touch shortly.
+        </div>
+      }
+      @if (status === 'error') {
+        <div class="alert-error" style="margin-bottom:24px">
+          Failed to send message. Please try again.
+        </div>
+      }
+      @if (status === 'invalid') {
+        <div class="alert-error" style="margin-bottom:24px">
+          Please check the highlighted fields below. Some required information is missing or invalid.
+        </div>
+      }
+
+      <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" id="contact-form">
+        <div class="form-group" 
+             [class.focused]="contactForm.get('name')?.touched || contactForm.get('name')?.dirty"
+             [class.has-error]="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+          <label for="name" class="text-label-caps">NAME / ORGANIZATION</label>
+          <input type="text" id="name" formControlName="name" class="field-input" placeholder="Enter your name" />
+          @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+            <span class="error-msg">Name / Organization is required</span>
+          }
+        </div>
+
+        <div class="form-group" 
+             [class.focused]="contactForm.get('email')?.touched || contactForm.get('email')?.dirty"
+             [class.has-error]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+          <label for="email" class="text-label-caps">EMAIL ADDRESS</label>
+          <input type="email" id="email" formControlName="email" class="field-input" placeholder="hello@example.com" />
+          @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+            @if (contactForm.get('email')?.errors?.['required']) {
+              <span class="error-msg">Email address is required</span>
+            } @else if (contactForm.get('email')?.errors?.['email']) {
+              <span class="error-msg">Please enter a valid email address</span>
+            }
+          }
+        </div>
+
+        <div class="form-group" 
+             [class.focused]="contactForm.get('message')?.touched || contactForm.get('message')?.dirty"
+             [class.has-error]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched">
+          <label for="message" class="text-label-caps">PROJECT DETAILS</label>
+          <textarea id="message" formControlName="message" class="field-input" rows="5" placeholder="Tell us about your project..."></textarea>
+          @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+            <span class="error-msg">Project details are required</span>
+          }
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn-submit" [disabled]="status === 'loading'" id="contact-submit">
+            <span class="btn-submit__text">{{ status === 'loading' ? 'SENDING...' : 'SEND MESSAGE' }}</span>
+            <span class="material-symbols-outlined btn-submit__icon">arrow_forward</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STRUCTURAL IMAGE ──────────────────────────────────── -->
+<section class="contact-image-section px-page" id="contact-image">
+  <div class="grid-12">
+    <div class="contact-image-wrapper">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800"
+        alt="Low angle concrete skyscraper"
+        class="contact-image"
+      >
+      <div class="contact-image__badge">
+        <span class="text-display-lg contact-image__badge-num">01</span>
+        <span class="text-label-caps">CORE VALUES</span>
+      </div>
+    </div>
+  </div>
+</section>

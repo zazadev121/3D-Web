@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap');
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+// ─── HERO ───────────────────────────────────────────────────────
+.contact-hero {
+  padding-top: 160px;
+  padding-bottom: 48px;
+
+  &__content {
+    grid-column: span 8;
+
+    @media (max-width: 768px) {
+      grid-column: span 4;
+    }
+  }
+
+  &__headline {
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+}
+
+// ─── FORM SECTION ───────────────────────────────────────────────
+.contact-form-section {
+  padding-bottom: var(--spacing-section-gap);
+
+  @media (max-width: 768px) {
+    padding-bottom: 64px;
+  }
+}
+
+.contact-info {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  @media (max-width: 768px) {
+    grid-column: span 4;
+    margin-bottom: 48px;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+
+.contact-form-wrapper {
+  grid-column: 5 / span 7;
+
+  @media (max-width: 768px) {
+    grid-column: span 4;
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  label {
+    transition: color 0.3s ease;
+  }
+
+  &.focused label,
+  &:focus-within label {
+    color: var(--color-primary);
+  }
+
+  &.has-error {
+    label {
+      color: var(--color-error) !important;
+    }
+    .field-input {
+      border-bottom-color: var(--color-error) !important;
+    }
+  }
+
+  .error-msg {
+    color: var(--color-error);
+    font-size: 13px;
+    font-family: var(--font-body);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    animation: fadeInError 0.3s ease forwards;
+  }
+
+  textarea.field-input {
+    resize: none;
+  }
+}
+
+@keyframes fadeInError {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-submit {
+  padding-top: 32px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-submit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-fixed);
+  padding: 24px 48px;
+  border: none;
+  cursor: none;
+  overflow: hidden;
+  position: relative;
+  transition: padding 0.3s ease;
+
+  &__text {
+    font-family: var(--font-body);
+    font-size: var(--text-label-caps-size);
+    font-weight: var(--text-label-caps-weight);
+    letter-spacing: var(--text-label-caps-ls);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__icon {
+    position: absolute;
+    right: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: right 0.3s ease;
+    z-index: 2;
+  }
+
+  &:hover:not(:disabled) {
+    padding-right: 64px;
+
+    .btn-submit__icon {
+      right: 24px;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+// ─── IMAGE SECTION ──────────────────────────────────────────────
+.contact-image-section {
+  padding-bottom: var(--spacing-section-gap);
+
+  @media (max-width: 768px) {
+    padding-bottom: 64px;
+  }
+}
+
+.contact-image-wrapper {
+  grid-column: 2 / span 10;
+  height: 500px;
+  background-color: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    grid-column: span 4;
+    height: 300px;
+  }
+}
+
+.contact-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: filter 0.7s ease, opacity 0.7s ease, transform 0.7s ease;
+
+  .contact-image-wrapper:hover & {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.contact-image__badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-fixed);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+.contact-image__badge-num {
+  line-height: 1;
+}

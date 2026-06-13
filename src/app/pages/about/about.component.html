@@ -1,0 +1,73 @@
+<!-- ─── HERO ───────────────────────────────────────────────── -->
+<section class="about-hero px-page" id="about-hero">
+  <canvas class="about-canvas" #aboutCanvas></canvas>
+  <div class="grid-12 about-hero__inner" style="position: relative; z-index: 2;">
+    <!-- Left: text -->
+    <div class="about-hero__text">
+      <span class="text-label-caps text-primary about-hero__eyebrow">ESTABLISHED 2018</span>
+      <h1 class="text-headline-lg about-hero__headline">Constructing Visual Truths</h1>
+      <p class="text-body-lg text-muted about-hero__desc">
+        STUDIO_ARCH is a multidisciplinary design practice led by creative direction
+        that bridges architectural precision with editorial fluidity. We believe in
+        the power of the grid, the honesty of materials, and the luxury of white space.
+      </p>
+      <button class="btn-outline" routerLink="/projects" id="about-view-dossier">View Dossier</button>
+    </div>
+
+    <!-- Right: portrait image -->
+    <div class="about-hero__image-wrap">
+      <img
+        class="about-hero__image"
+        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800"
+        alt="Creative Director Portrait"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─────────────────────────────────────────────── -->
+<section class="about-stats px-page" id="about-stats">
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label; let last = $last) {
+      <div class="stat-item" [class.stat-item--last]="last">
+        <div class="text-display-lg stat-item__value text-primary">{{ stat.value }}</div>
+        <div class="text-label-caps text-muted">{{ stat.label }}</div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ─── TIMELINE ──────────────────────────────────────────── -->
+<section class="about-timeline px-page" id="about-timeline">
+  <h2 class="text-headline-lg about-timeline__heading">Chronicle of Practice</h2>
+
+  <div class="timeline-list">
+    <div class="timeline-track"></div>
+
+    @for (item of timeline; track item.year) {
+      <div class="timeline-item grid-12">
+        <div class="timeline-item__year-col">
+          <div class="timeline-item__dot"></div>
+          <span class="text-label-caps text-primary timeline-item__year">{{ item.year }}</span>
+        </div>
+        <div class="timeline-item__content">
+          <h3 class="text-headline-md timeline-item__title">{{ item.title }}</h3>
+          <p class="text-body-md text-muted">{{ item.desc }}</p>
+        </div>
+        <div class="timeline-item__role">
+          <span class="text-label-caps text-muted">{{ item.role }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ─── QUOTE ─────────────────────────────────────────────── -->
+<section class="about-quote px-page" id="about-quote">
+  <span class="material-symbols-outlined about-quote__icon">architecture</span>
+  <blockquote class="about-quote__text">
+    "Design is not the act of adding beauty, but the process of removing the
+    unnecessary until only the soul remains."
+  </blockquote>
+</section>

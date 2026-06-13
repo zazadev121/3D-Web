@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <!-- Logo -->
+  <a class="navbar__logo text-headline-md" routerLink="/" id="nav-logo">STUDIO_ARCH</a>
+
+  <!-- Desktop Links -->
+  <div class="navbar__links">
+    <a class="navbar__link text-label-caps" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" id="nav-home">Home</a>
+    <span class="navbar__divider"></span>
+    <a class="navbar__link text-label-caps" routerLink="/about" routerLinkActive="active" id="nav-about">About</a>
+    <span class="navbar__divider"></span>
+    <a class="navbar__link text-label-caps" routerLink="/projects" routerLinkActive="active" id="nav-projects">Projects</a>
+    <span class="navbar__divider"></span>
+    <a class="navbar__link text-label-caps" routerLink="/contact" routerLinkActive="active" id="nav-contact">Contact</a>
+    <a class="navbar__cta btn-primary" routerLink="/contact" id="nav-hire-me">Hire Me</a>
+  </div>
+
+  <!-- Mobile Hamburger -->
+  <button class="navbar__hamburger" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()" aria-label="Toggle menu" id="nav-mobile-toggle">
+    <span class="material-symbols-outlined">{{ mobileMenuOpen() ? 'close' : 'menu' }}</span>
+  </button>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+@if (mobileMenuOpen()) {
+  <div class="mobile-menu">
+    <a class="mobile-menu__link text-display-lg" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()" id="mobile-nav-home">Home</a>
+    <a class="mobile-menu__link text-display-lg" routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()" id="mobile-nav-about">About</a>
+    <a class="mobile-menu__link text-display-lg" routerLink="/projects" routerLinkActive="active" (click)="closeMobileMenu()" id="mobile-nav-projects">Projects</a>
+    <a class="mobile-menu__link text-display-lg" routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()" id="mobile-nav-contact">Contact</a>
+  </div>
+}

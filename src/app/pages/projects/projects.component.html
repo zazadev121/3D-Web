@@ -1,0 +1,75 @@
+<!-- ─── HEADER ─────────────────────────────────────────────── -->
+<header class="projects-header px-page" id="projects-hero">
+  <canvas class="projects-canvas" #projectsCanvas></canvas>
+  <div class="grid-12" style="position: relative; z-index: 2;">
+    <div class="projects-header__left">
+      <span class="text-label-caps text-primary projects-header__eyebrow">SELECTED WORKS 2022—2024</span>
+      <h1 class="projects-header__headline text-display-lg">
+        The Architectural<br>Registry
+      </h1>
+    </div>
+    <div class="projects-header__right">
+      <p class="text-body-md text-muted projects-header__desc">
+        Exploring the intersection of brutalist geometry and digital minimalism through
+        high-fidelity visual storytelling.
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- ─── PROJECTS GRID ─────────────────────────────────────── -->
+<section class="projects-grid" id="projects-list">
+  @for (project of projects; track project.id; let i = $index) {
+    <div
+      #projectCard
+      class="project-card {{ project.spanClass }}"
+      id="project-card-{{ project.id }}"
+    >
+      @if (project.linkUrl) {
+        <a [href]="project.linkUrl" target="_blank" rel="noopener noreferrer" style="position: absolute; inset: 0; z-index: 10;"></a>
+      }
+      <div class="project-card__img-wrap {{ project.aspectClass }}">
+        <img
+          class="project-card__img"
+          [src]="project.imageUrl"
+          [alt]="project.imageAlt"
+          [attr.loading]="i < 2 ? 'eager' : 'lazy'"
+        />
+      </div>
+      <div class="project-card__body">
+        <div class="project-card__meta">
+          <span class="text-label-caps text-muted">{{ project.number }} / {{ project.category }}</span>
+          <span class="material-symbols-outlined project-card__arrow">north_east</span>
+        </div>
+        <h2 class="text-headline-lg project-card__title">{{ project.title }}</h2>
+        @if (project.desc) {
+          <p class="text-body-md text-muted project-card__desc">{{ project.desc }}</p>
+        }
+      </div>
+    </div>
+  }
+</section>
+
+<!-- ─── CTA ───────────────────────────────────────────────── -->
+<section class="projects-cta px-page" id="projects-cta">
+  <div class="grid-12 projects-cta__inner">
+    <div class="projects-cta__headline-col">
+      <h2 class="text-display-lg projects-cta__headline">
+        Ready to<br>Build the<br>Future?
+      </h2>
+    </div>
+    <div class="projects-cta__content">
+      <p class="text-body-lg text-muted">
+        Currently accepting new project commissions for late 2024. Let's create
+        something structurally significant.
+      </p>
+      <div class="projects-cta__link-wrap">
+        <a class="text-headline-md projects-cta__link" routerLink="/contact" id="projects-get-in-touch">
+          GET IN TOUCH
+          <span class="material-symbols-outlined">arrow_right_alt</span>
+        </a>
+        <div class="projects-cta__underline"></div>
+      </div>
+    </div>
+  </div>
+</section>

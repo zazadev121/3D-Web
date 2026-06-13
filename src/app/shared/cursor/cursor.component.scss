@@ -1,0 +1,50 @@
+:host {
+  pointer-events: none;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-primary);
+  border-radius: 50% !important;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50% !important;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.6;
+  will-change: transform;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    opacity 0.3s ease,
+    background-color 0.3s ease;
+
+  &.ring--hover {
+    width: 64px;
+    height: 64px;
+    opacity: 0.3;
+    background-color: rgba(0, 170, 255, 0.08);
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}

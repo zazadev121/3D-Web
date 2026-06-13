@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.grid-infrastructure {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  .grid-line-v {
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  // Mobile: show only the margin lines
+  @media (max-width: 768px) {
+    .grid-line-v:first-child,
+    .grid-line-v:nth-child(2) {
+      display: block;
+    }
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
