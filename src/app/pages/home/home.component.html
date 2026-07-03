@@ -6,17 +6,19 @@
   <div class="hero__content grid-12 px-page">
     <!-- Left: Typography -->
     <div class="hero__text">
+      <span class="text-label-caps text-primary" style="letter-spacing: 0.2em">FULL-STACK DEVELOPER · TBILISI, GE</span>
       <h1 class="hero__headline text-display-xl">
-        CRAFTING<br>
-        <span class="text-primary" style="font-style:italic">STRUCTURAL</span><br>
-        POETRY.
+        BUILDING<br>
+        <span class="text-primary" style="font-style:italic">REACTIVE</span><br>
+        SYSTEMS.
       </h1>
       <p class="hero__sub text-body-lg text-muted">
-        An architectural studio dedicated to the intersection of raw materiality
-        and digital precision. We build spaces that breathe, think, and endure.
+        Angular interfaces powered by RxJS & NgRx. REST APIs built with ASP.NET Core
+        and Entity Framework. Code that's clean, typed, and built to last.
       </p>
       <div class="hero__actions">
-        <button class="btn-outline" routerLink="/projects" id="hero-view-monograph">View Monograph</button>
+        <button class="btn-outline" routerLink="/projects" id="hero-view-work">View My Work</button>
+        <button class="btn-primary" routerLink="/contact" id="hero-hire-me" style="margin-left: 0;">Hire Me</button>
       </div>
     </div>
 
@@ -25,11 +27,11 @@
       <div class="hero__image-frame">
         <img
           class="hero__image"
-          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800"
-          alt="Stark brutalist concrete building with dramatic geometric composition"
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800"
+          alt="Code editor with glowing syntax highlighting on dark background"
           loading="eager"
         />
-        <!-- Architectural overlays -->
+        <!-- Overlays -->
         <div class="hero__overlay-v"></div>
         <div class="hero__overlay-h"></div>
         <div class="hero__overlay-diamond"></div>
@@ -37,11 +39,11 @@
 
       <!-- Floating detail card -->
       <div class="hero__detail-card">
-        <div class="text-label-caps text-primary hero__detail-label">LATEST EXHIBITION</div>
-        <div class="text-headline-md hero__detail-title">NEO-BRUTALIST VESTIGES</div>
-        <p class="text-label-md text-muted">London, Design Museum, 2024</p>
+        <div class="text-label-caps text-primary hero__detail-label">CURRENTLY BUILDING</div>
+        <div class="text-headline-md hero__detail-title">What the Forest Keeps</div>
+        <p class="text-label-md text-muted">Unity 6 · Horror/Mystery · Steam</p>
         <div class="hero__detail-cta">
-          <span class="text-label-caps">Explore</span>
+          <span class="text-label-caps">Learn More</span>
           <span class="material-symbols-outlined">arrow_forward</span>
         </div>
       </div>
@@ -56,7 +58,7 @@
   <div class="section-works__header">
     <div>
       <span class="text-label-caps text-primary" style="letter-spacing: 0.2em">01 // WORK</span>
-      <h2 class="text-headline-lg section-works__title">SELECTED ARCHIVES</h2>
+      <h2 class="text-headline-lg section-works__title">SELECTED PROJECTS</h2>
     </div>
     <a class="text-label-caps section-works__see-all" routerLink="/projects" id="home-view-all-projects">VIEW ALL PROJECTS</a>
   </div>
@@ -103,25 +105,29 @@
 <!-- ─── MARQUEE ───────────────────────────────────────── -->
 <section class="marquee-section" id="marquee">
   <div class="marquee-track">
-    <span class="marquee-item text-display-lg text-muted">Form Follows Function</span>
-    <span class="marquee-item text-display-lg text-primary">Structure is Art</span>
-    <span class="marquee-item text-display-lg text-muted">Light is Material</span>
-    <span class="marquee-item text-display-lg text-primary">Space is Silence</span>
+    <span class="marquee-item text-display-lg text-muted">Angular · TypeScript</span>
+    <span class="marquee-item text-display-lg text-primary">ASP.NET Core</span>
+    <span class="marquee-item text-display-lg text-muted">RxJS · NgRx</span>
+    <span class="marquee-item text-display-lg text-primary">Entity Framework</span>
+    <span class="marquee-item text-display-lg text-muted">Three.js · GSAP</span>
+    <span class="marquee-item text-display-lg text-primary">SQL Server</span>
     <!-- Repeat for seamless loop -->
-    <span class="marquee-item text-display-lg text-muted">Form Follows Function</span>
-    <span class="marquee-item text-display-lg text-primary">Structure is Art</span>
-    <span class="marquee-item text-display-lg text-muted">Light is Material</span>
-    <span class="marquee-item text-display-lg text-primary">Space is Silence</span>
+    <span class="marquee-item text-display-lg text-muted">Angular · TypeScript</span>
+    <span class="marquee-item text-display-lg text-primary">ASP.NET Core</span>
+    <span class="marquee-item text-display-lg text-muted">RxJS · NgRx</span>
+    <span class="marquee-item text-display-lg text-primary">Entity Framework</span>
+    <span class="marquee-item text-display-lg text-muted">Three.js · GSAP</span>
+    <span class="marquee-item text-display-lg text-primary">SQL Server</span>
   </div>
 </section>
 
-<!-- ─── ARCHITECTURAL INTEGRITY ──────────────────────── -->
+<!-- ─── WHAT I DO ────────────────────────────────────── -->
 <section class="section-strategy px-page" id="strategy">
   <div class="grid-12">
     <div class="section-strategy__title">
-      <span class="text-label-caps text-primary" style="letter-spacing:0.2em">02 // STRATEGY</span>
+      <span class="text-label-caps text-primary" style="letter-spacing:0.2em">02 // STACK</span>
       <h2 class="text-headline-lg" style="margin-top:16px;line-height:1.1">
-        ARCHITECTURAL<br>INTEGRITY.
+        WHAT I<br>DO.
       </h2>
     </div>
 
@@ -129,33 +135,33 @@
       <div class="service-item">
         <div class="service-item__header">
           <span class="text-label-caps text-muted">01</span>
-          <h3 class="text-headline-md service-item__name">CONCEPTUAL DESIGN</h3>
+          <h3 class="text-headline-md service-item__name">FRONTEND</h3>
         </div>
         <p class="text-body-md text-muted service-item__desc">
-          Developing the core narrative and structural logic that defines the soul of the
-          project before a single line is drawn.
+          Angular · TypeScript · RxJS · NgRx · Tailwind CSS · Three.js · GSAP.
+          Building reactive interfaces with clean state management and smooth animations.
         </p>
       </div>
 
       <div class="service-item">
         <div class="service-item__header">
           <span class="text-label-caps text-muted">02</span>
-          <h3 class="text-headline-md service-item__name">MATERIAL CURATION</h3>
+          <h3 class="text-headline-md service-item__name">BACKEND</h3>
         </div>
         <p class="text-body-md text-muted service-item__desc">
-          Sourcing raw, authentic materials — from reclaimed timber to industrial grade
-          concrete — to ground every design in reality.
+          C# · ASP.NET Core · Entity Framework Core · LINQ · MS SQL Server · PostgreSQL.
+          REST APIs with typed contracts, clean architecture, and SOLID principles.
         </p>
       </div>
 
       <div class="service-item">
         <div class="service-item__header">
           <span class="text-label-caps text-muted">03</span>
-          <h3 class="text-headline-md service-item__name">DIGITAL TWINNING</h3>
+          <h3 class="text-headline-md service-item__name">PRACTICES</h3>
         </div>
         <p class="text-body-md text-muted service-item__desc">
-          Advanced BIM and parametric modeling to ensure mathematical perfection and
-          seamless construction execution.
+          SOLID Principles · RESTful API Design · Git / GitHub · Agile Collaboration.
+          Writing code that's easy to hand off to the next person.
         </p>
       </div>
     </div>

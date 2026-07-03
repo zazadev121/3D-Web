@@ -27,30 +27,36 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
   private targetRotY = 0;
 
   stats = [
-    { value: '12+', label: 'Global Awards' },
-    { value: '85', label: 'Projects Delivered' },
-    { value: '09', label: 'Countries Reached' },
-    { value: '04', label: 'Design Biennales' },
+    { value: '2+', label: 'Live Projects' },
+    { value: '10+', label: 'Technologies' },
+    { value: '5', label: 'Unity Game Chapters' },
+    { value: '1', label: 'Certiport Exam Prep' },
   ];
 
   timeline = [
     {
+      year: '2025',
+      title: 'What the Forest Keeps',
+      desc: 'Developing a five-chapter first-person horror/mystery game in Unity 6, inspired by Georgian mythology and planned for Steam release.',
+      role: 'Solo Dev',
+    },
+    {
       year: '2024',
-      title: 'Expansion into Digital Sculpting',
-      desc: 'Exploring the intersection of generative AI and physical spatial design in Zurich.',
-      role: 'Lead Architect',
+      title: 'Full-Stack Web Development',
+      desc: 'Completed IT Academy Step Georgia\'s full-stack program — Angular, ASP.NET Core, Entity Framework Core, and SQL from the ground up.',
+      role: 'Graduate',
     },
     {
-      year: '2022',
-      title: 'The Brutalist Monograph',
-      desc: 'Award-winning editorial series documenting post-war architecture across Central Europe.',
-      role: 'Creative Director',
+      year: '2024',
+      title: 'Game Development with C# & Unity',
+      desc: 'Parallel study of game development patterns, C# in Unity, and interactive 3D systems.',
+      role: 'Student',
     },
     {
-      year: '2020',
-      title: 'Studio Foundation',
-      desc: 'Opening the doors of STUDIO_ARCH in a converted warehouse in East London.',
-      role: 'Founder',
+      year: '2024',
+      title: 'Certiport Software Engineering',
+      desc: 'Currently preparing for the Certiport Software Engineering exam, with a longer-term goal of joining the MACS Bachelor\'s program at Free University of Tbilisi.',
+      role: 'Candidate',
     },
   ];
 
